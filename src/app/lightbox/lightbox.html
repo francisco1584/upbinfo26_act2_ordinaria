@@ -1,0 +1,19 @@
+<!-- Fondo oscuro: un clic fuera de la imagen cierra el visor -->
+<div class="fondo" (click)="cerrar.emit()" role="dialog" aria-modal="true"
+     [attr.aria-label]="'Imagen ampliada: ' + imagen().titulo">
+  <!-- stopPropagation: un clic dentro del visor no lo cierra -->
+  <figure class="visor" (click)="$event.stopPropagation()">
+    <!-- track por id: al cambiar de imagen se crea un img nuevo y se repite la animación -->
+    @for (img of [imagen()]; track img.id) {
+      <img class="ampliada" [src]="img.url" [alt]="img.descripcion" />
+    }
+    <figcaption>
+      <strong>{{ imagen().titulo }}</strong>
+      <span>{{ imagen().descripcion }}</span>
+      <span class="contador">{{ posicion() }} / {{ total() }}</span>
+    </figcaption>
+    <button #botonCerrar type="button" class="cerrar" (click)="cerrar.emit()" aria-label="Cerrar">✕</button>
+    <button type="button" class="nav prev" (click)="anterior.emit()" aria-label="Imagen anterior">‹</button>
+    <button type="button" class="nav next" (click)="siguiente.emit()" aria-label="Imagen siguiente">›</button>
+  </figure>
+</div>

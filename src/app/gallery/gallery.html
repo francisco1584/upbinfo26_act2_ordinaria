@@ -1,0 +1,26 @@
+<!-- Barra de filtros: un botón por categoría, generado con @for -->
+<nav class="filtros" aria-label="Filtrar por categoría">
+  @for (cat of categorias; track cat) {
+    <button type="button" [class.activo]="cat === categoriaActiva()"
+            [attr.aria-pressed]="cat === categoriaActiva()" (click)="filtrar(cat)">
+      {{ cat }}
+    </button>
+  }
+</nav>
+
+<p class="resumen" aria-live="polite">{{ filtradas().length }} imágenes · {{ categoriaActiva() }}</p>
+
+<!-- Rejilla: un componente hijo por cada imagen del array filtrado -->
+<section class="rejilla">
+  @for (img of filtradas(); track img.id) {
+    <app-gallery-item [imagen]="img" (seleccionar)="abrir($event)" />
+  } @empty {
+    <p>No hay imágenes en esta categoría.</p>
+  }
+</section>
+
+<!-- El visor solo existe en la página mientras hay una imagen abierta -->
+@if (abierta(); as img) {
+  <app-lightbox [imagen]="img" [posicion]="indiceAbierto()! + 1" [total]="filtradas().length"
+                (cerrar)="cerrar()" (anterior)="mover(-1)" (siguiente)="mover(1)" />
+}

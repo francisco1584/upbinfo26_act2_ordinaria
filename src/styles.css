@@ -1,0 +1,5 @@
+/* Estilos globales: fondo oscuro para que destaquen las imágenes */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #e8eaf0;
+  background: radial-gradient(circle at top, #1d2436, #0d1018 60%); min-height: 100vh; }

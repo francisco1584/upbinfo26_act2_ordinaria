@@ -1,0 +1,10 @@
+<!-- Botón: así la tarjeta se puede usar con ratón, táctil y teclado -->
+<button type="button" class="tarjeta" (click)="abrir()" title="Ampliar imagen">
+  <!-- loading="lazy": la miniatura solo se descarga cuando va a verse -->
+  <img [src]="imagen().miniatura" [alt]="imagen().descripcion"
+       loading="lazy" width="600" height="400" />
+  <span class="pie">
+    <span class="titulo">{{ imagen().titulo }}</span>
+    <span class="etiqueta">{{ imagen().categoria }}</span>
+  </span>
+</button>

@@ -1,0 +1,25 @@
+.fondo {
+  position: fixed; inset: 0; z-index: 10; display: grid; place-items: center; padding: 1rem;
+  background: rgb(5 8 15 / .88); backdrop-filter: blur(4px); animation: aparecer .25s ease;
+}
+.visor { position: relative; margin: 0; max-width: min(1100px, 100%); }
+.ampliada {
+  display: block; width: 100%; max-height: 78vh; object-fit: contain; border-radius: 12px;
+  box-shadow: 0 20px 50px rgb(0 0 0 / .6); animation: zoom .35s cubic-bezier(.2, .8, .2, 1);
+}
+figcaption { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; color: #e8eaf0; padding: .8rem .2rem 0; }
+.contador { margin-left: auto; font-variant-numeric: tabular-nums; opacity: .8; }
+button { border: 0; cursor: pointer; color: #fff; background: rgb(255 255 255 / .15); transition: background .2s; }
+button:hover, button:focus-visible { background: rgb(255 255 255 / .32); outline: 2px solid #ffc94d; }
+.cerrar { position: absolute; top: -.6rem; right: -.6rem; width: 2.75rem; height: 2.75rem; border-radius: 50%; font-size: 1.1rem; }
+.nav { position: absolute; top: 40%; width: 3rem; height: 3rem; border-radius: 50%; font-size: 2rem; line-height: 1; }
+.prev { left: .6rem; } .next { right: .6rem; }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes zoom { from { opacity: 0; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+/* En móvil los botones van dentro de la imagen para que no se corten en el borde */
+@media (max-width: 600px) {
+  .cerrar { top: .5rem; right: .5rem; background: rgb(0 0 0 / .55); }
+  .nav { width: 2.75rem; height: 2.75rem; font-size: 1.6rem; background: rgb(0 0 0 / .45); }
+  .contador { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .fondo, .ampliada { animation: none; } }

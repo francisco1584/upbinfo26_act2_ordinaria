@@ -1,0 +1,14 @@
+:host { display: block; }
+.filtros { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 1rem; }
+.filtros button {
+  border: 1px solid rgb(255 255 255 / .25); border-radius: 999px; padding: .5rem 1.1rem; min-height: 44px;
+  font: inherit; color: #e8eaf0; background: transparent; cursor: pointer; transition: all .2s;
+}
+.filtros button:hover, .filtros button:focus-visible { border-color: #ffc94d; outline: none; }
+.filtros button.activo { color: #10131c; background: #ffc94d; border-color: #ffc94d; font-weight: 600; }
+.resumen { text-align: center; color: #9aa3b5; margin: 0 0 1.5rem; font-size: .9rem; }
+/* Rejilla responsive: tantas columnas como quepan de 260 px mínimo */
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+@media (max-width: 600px) {
+  .rejilla { grid-template-columns: 1fr; gap: 1rem; } /* en móvil, una columna */
+}
